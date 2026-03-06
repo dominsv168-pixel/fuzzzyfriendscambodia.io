@@ -5,12 +5,12 @@
     --text-primary: #2d3436;
     --text-secondary: #636e72;
     --success-color: #10ac84;
-    
+
     --fb-color: #1877F2;
     --ig-color: #E4405F;
     --tt-color: #000000;
     --tg-color: #229ED9;
-    
+
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -42,8 +42,15 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Header */
@@ -57,15 +64,20 @@ body {
     margin: 0 auto 24px;
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     background: white;
     padding: 5px;
     animation: scale-in 0.6s ease-out;
 }
 
 @keyframes scale-in {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
 }
 
 .logo {
@@ -133,14 +145,61 @@ body {
     margin-right: 16px;
 }
 
-.icon.fb { color: var(--fb-color); }
-.icon.ig { color: var(--ig-color); }
-.icon.tt { color: var(--tt-color); }
-.icon.tg { color: var(--tg-color); }
+.icon.fb {
+    color: var(--fb-color);
+}
+
+.icon.ig {
+    color: var(--ig-color);
+}
+
+.icon.tt {
+    color: var(--tt-color);
+}
+
+.icon.tg {
+    color: var(--tg-color);
+}
 
 .link-text {
     flex-grow: 1;
     text-align: left;
+}
+
+.checkmark {
+    font-size: 1.4rem;
+    color: var(--success-color);
+    opacity: 0;
+    transform: scale(0);
+    transition: var(--transition);
+}
+
+.link-card.followed .checkmark {
+    opacity: 1;
+    transform: scale(1);
+    animation: jump 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes jump {
+    0% {
+        transform: scale(1) translateY(0);
+    }
+
+    30% {
+        transform: scale(1.2) translateY(-10px);
+    }
+
+    50% {
+        transform: scale(0.9) translateY(0);
+    }
+
+    70% {
+        transform: scale(1.1) translateY(-4px);
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+    }
 }
 
 /* Success Message */
@@ -174,7 +233,7 @@ body {
     background: white;
     padding: 15px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 /* Footer */
@@ -186,6 +245,12 @@ body {
 
 /* Responsive */
 @media (max-width: 400px) {
-    .title { font-size: 1.8rem; }
-    .logo-container { width: 120px; height: 120px; }
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .logo-container {
+        width: 120px;
+        height: 120px;
+    }
 }
